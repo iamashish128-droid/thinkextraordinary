@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: think-extraordinary
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: SUPER_ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_SESSION_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
